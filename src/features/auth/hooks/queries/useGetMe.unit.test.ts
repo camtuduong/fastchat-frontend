@@ -2,6 +2,7 @@ import { getMe } from "@/features/auth/api/getMe";
 import { useGetMe } from "@/features/auth/hooks/queries/useGetMe";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { AxiosError } from "axios";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vitest";
@@ -18,13 +19,13 @@ it("does not carry a previous session error into a new login", async () => {
       removeItem: vi.fn(),
     },
   });
-  const queryClient = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
-  });
+  const queryClient = new QueryClient();
   const container = document.createElement("div");
   const root = createRoot(container);
   let currentQuery: ReturnType<typeof useGetMe> | undefined;
-  const previousError = new Error("Do not have access token");
+  const previousError = Object.assign(new AxiosError("User not found"), {
+    response: { status: 404 },
+  });
   const user = {
     _id: "new-user",
     username: "new-user",
@@ -38,7 +39,7 @@ it("does not carry a previous session error into a new login", async () => {
 
   vi.mocked(getMe)
     .mockRejectedValueOnce(previousError)
-    .mockResolvedValueOnce({ user });
+    .mockResolvedValueOnce(user);
   useAuthStore.setState({ accessToken: "old-token" });
 
   try {
@@ -56,6 +57,7 @@ it("does not carry a previous session error into a new login", async () => {
       expect(currentQuery?.error).toBe(previousError);
     });
 
+    expect(getMe).toHaveBeenCalledTimes(1);
     await act(async () => {
       useAuthStore.getState().clearAuth();
     });
