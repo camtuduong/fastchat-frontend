@@ -1,15 +1,16 @@
 import { getMe } from "@/features/auth/api/getMe";
 import type { User } from "@/features/chat/types/user";
 import { useAuthStore } from "@/stores/useAuthStore";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import { useEffect } from "react";
 
 export const useGetMe = () => {
+  const queryClient = useQueryClient();
   const accessToken = useAuthStore((state) => state.accessToken);
 
   const { data, error, isLoading } = useQuery<User>({
-    queryKey: ["me"],
+    queryKey: accessToken ? ["me"] : ["me", "signed-out"],
     queryFn: getMe,
     enabled: !!accessToken,
     retry: (failureCount, error) => {
@@ -19,6 +20,12 @@ export const useGetMe = () => {
       return failureCount < 3;
     },
   });
+
+  useEffect(() => {
+    if (!accessToken) {
+      queryClient.removeQueries({ queryKey: ["me"], exact: true });
+    }
+  }, [accessToken, queryClient]);
 
   useEffect(() => {
     if (data?.username) {
