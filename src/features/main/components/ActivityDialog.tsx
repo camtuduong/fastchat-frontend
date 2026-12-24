@@ -1,12 +1,15 @@
+import { BellIcon, Settings } from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   Avatar,
   AvatarBadge,
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/avatar";
-import type { Notification } from "@/features/main/types/activity";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader } from "@/components/ui/dialog";
+import { Spinner } from "@/components/ui/spinner";
 import { timeAgo } from "@/features/chat/constant";
 import { ReceivedActionButton } from "@/features/friends/components/ReceivedActionButton";
 import { useAcceptFriendRequest } from "@/features/friends/hooks/useAcceptFriendRequest";
@@ -15,12 +18,9 @@ import { ActivityItemAction } from "@/features/main/components/ActivityItemActio
 import { transActivityTypeToText } from "@/features/main/components/activityItemContent";
 import { SettingActivityNoti } from "@/features/main/components/SettingActivityNoti";
 import { actionTypeIcons, activityLogTypes } from "@/features/main/constant";
-import { cn } from "@/lib/utils";
-import { BellIcon, Settings } from "lucide-react";
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
 import { useGetActivityLogs } from "@/features/main/hooks/queries/useGetActivityLogs";
-import { Spinner } from "@/components/ui/spinner";
+import type { Notification } from "@/features/main/types/activity";
+import { cn } from "@/lib/utils";
 
 type Props = {
   open: boolean;
@@ -135,6 +135,7 @@ type Props = {
 
 export const ActivityDialog = ({ open, onOpenChange, notification }: Props) => {
   const { t } = useTranslation();
+  const [unreadOnly, setUnreadOnly] = useState(false);
   const [activityNotiOpen, setActivityNotiOpen] = useState(false);
 
   const {
@@ -159,6 +160,10 @@ export const ActivityDialog = ({ open, onOpenChange, notification }: Props) => {
 
   if (!activityLogs || error) return null;
 
+  const visibleLogs = unreadOnly
+    ? activityLogs.filter((log) => log.isRead === false)
+    : activityLogs;
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-xl">
@@ -166,25 +171,34 @@ export const ActivityDialog = ({ open, onOpenChange, notification }: Props) => {
           <h3 className="text-lg font-semibold">{t("activity.title")}</h3>
         </DialogHeader>
 
-        <div
-          className={`flex h-120 flex-col gap-3 overflow-hidden ${activityLogs?.length === 0 ? "items-center justify-center" : ""}`}
-        >
-          {/* Filter and settings for activity notifications */}
+        <div className="flex h-120 flex-col gap-3 overflow-hidden">
           <div className="flex items-center justify-between">
-            {activityLogs.length > 0 && (
-              <div className="flex gap-1">
-                <Button className="rounded-full p-3">{t("common.all")}</Button>
-                <Button className="rounded-full p-3">
-                  {t("common.unread")}
-                </Button>
-              </div>
-            )}
+            <div className="flex gap-1">
+              <Button
+                className="rounded-full p-3"
+                variant={unreadOnly ? "ghost" : "default"}
+                aria-pressed={!unreadOnly}
+                onClick={() => setUnreadOnly(false)}
+              >
+                {t("common.all")}
+              </Button>
+              <Button
+                className="rounded-full p-3"
+                variant={unreadOnly ? "default" : "ghost"}
+                aria-pressed={unreadOnly}
+                onClick={() => setUnreadOnly(true)}
+              >
+                {t("common.unread")}
+              </Button>
+            </div>
             <SettingActivityNoti
+              isEmpty={activityLogs.length === 0}
               open={activityNotiOpen}
               onOpenChange={setActivityNotiOpen}
               buttonTrigger={
                 <button
                   type="button"
+                  disabled={activityLogs.length === 0}
                   className={cn(
                     "text-muted-foreground hover:text-foreground ml-auto cursor-pointer transition-colors duration-200",
                     activityNotiOpen ? "text-foreground" : "",
@@ -202,8 +216,8 @@ export const ActivityDialog = ({ open, onOpenChange, notification }: Props) => {
             </div>
           ) : (
             <>
-              {activityLogs?.length === 0 ? (
-                <div className="flex flex-col items-center justify-center gap-1 rounded-lg text-center">
+              {visibleLogs.length === 0 ? (
+                <div className="flex flex-1 flex-col items-center justify-center gap-1 rounded-lg text-center">
                   <BellIcon className="text-muted-foreground bg-accent size-12 rounded-full p-3" />
                   <p className="text-lg font-semibold">
                     {t("activity.caughtUp")}
@@ -214,7 +228,7 @@ export const ActivityDialog = ({ open, onOpenChange, notification }: Props) => {
                 </div>
               ) : (
                 <div className="flex flex-1 shrink-0 flex-col space-y-1 overflow-y-auto px-2">
-                  {activityLogs?.map((log) => {
+                  {visibleLogs.map((log) => {
                     const IconByType = actionTypeIcons[log.type];
                     return (
                       <div
@@ -261,7 +275,11 @@ export const ActivityDialog = ({ open, onOpenChange, notification }: Props) => {
                             )}
                         </div>
                         <div className="ml-auto flex items-center gap-1">
-                          <ActivityItemAction className="hover:bg-foreground/30 cursor-pointer rounded-full bg-transparent p-2 opacity-0 transition-colors duration-200 group-hover:opacity-100" />
+                          <ActivityItemAction
+                            activityId={log._id}
+                            isRead={log.isRead}
+                            className="hover:bg-foreground/30 cursor-pointer rounded-full bg-transparent p-2 opacity-0 transition-colors duration-200 group-hover:opacity-100"
+                          />
 
                           <AvatarBadge
                             className={`border-0.5 border-status-unread-border bg-status-unread relative mr-1 h-2.5 w-2.5 ${!log.isRead ? "opacity-100" : "opacity-0"}`}

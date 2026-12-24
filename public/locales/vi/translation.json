@@ -235,6 +235,9 @@
     "caughtUp": "Bạn đã xem hết",
     "noNotifications": "Tin nhắn mới, đề cập và lời mời kết bạn sẽ hiển thị ở đây.",
     "markAsRead": "Đánh dấu là đã đọc",
+    "markAllAsRead": "Đánh dấu tất cả đã đọc",
+    "removeAll": "Xóa tất cả thông báo",
+    "confirmRemoveAll": "Bạn có muốn xóa tất cả thông báo không?",
     "remove": "Xóa"
   }
 }

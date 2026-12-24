@@ -239,6 +239,8 @@
     "noNotifications": "New messages, mentions and friend requests will show up here.",
     "markAllAsRead": "Mark all as read",
     "markAsRead": "Mark as read",
+    "removeAll": "Remove all notifications",
+    "confirmRemoveAll": "Do you want to remove all notifications?",
     "remove": "Remove"
   }
 }
