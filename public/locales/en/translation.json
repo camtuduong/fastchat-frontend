@@ -82,6 +82,7 @@
     "searchByUsernameEmail": "Search by name or email",
     "addMessage": "Add a message (optional)",
     "addFriendDialog": {
+      "add": "Add",
       "footerMessage": "Or share your invite link",
       "share": "Copy link"
     },
@@ -109,6 +110,7 @@
         "title": "No sent requests",
         "description": "You have not sent any friend requests."
       },
+      "cancel": "Cancel",
       "alertDialog": {
         "title": "Are you sure?",
         "description": "This action cannot be undone.",
@@ -237,6 +239,8 @@
     "noNotifications": "New messages, mentions and friend requests will show up here.",
     "markAllAsRead": "Mark all as read",
     "markAsRead": "Mark as read",
+    "removeAll": "Remove all notifications",
+    "confirmRemoveAll": "Do you want to remove all notifications?",
     "remove": "Remove"
   }
 }

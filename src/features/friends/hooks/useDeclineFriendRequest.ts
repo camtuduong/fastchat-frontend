@@ -9,6 +9,8 @@ export const useDeclineFriendRequest = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["suggest-users"] });
       queryClient.invalidateQueries({ queryKey: ["friend-requests"] });
+      queryClient.invalidateQueries({ queryKey: ["activity-logs"] });
+      queryClient.invalidateQueries({ queryKey: ["notification"] });
     },
     onError: (error) => {
       console.error("Failed to decline friend request:", error);

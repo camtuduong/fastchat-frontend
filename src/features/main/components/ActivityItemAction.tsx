@@ -1,16 +1,31 @@
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-
 import { Check, EllipsisVertical, SquareX } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  deleteActivity,
+  markActivityAsRead,
+} from "@/features/main/api/updateActivities";
+import { useActivityMutation } from "@/features/main/hooks/useActivityMutation";
 
-export const ActivityItemAction = ({ className }: { className?: string }) => {
+export const ActivityItemAction = ({
+  className,
+  activityId,
+  isRead,
+}: {
+  className?: string;
+  activityId: string;
+  isRead: boolean;
+}) => {
   const { t } = useTranslation();
+  const markAsRead = useActivityMutation(markActivityAsRead);
+  const remove = useActivityMutation(deleteActivity);
+  const isPending = markAsRead.isPending || remove.isPending;
   const [open, setOpen] = useState(false);
   const onOpenChange = (open: boolean) => {
     setOpen(open);
@@ -23,12 +38,16 @@ export const ActivityItemAction = ({ className }: { className?: string }) => {
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="min-w-fit" align="end">
-        <DropdownMenuItem onClick={() => {}}>
+        <DropdownMenuItem
+          disabled={isRead || isPending}
+          onSelect={() => markAsRead.mutate(activityId)}
+        >
           <Check />
           <span>{t("activity.markAsRead")}</span>
         </DropdownMenuItem>
         <DropdownMenuItem
-          onClick={() => {}}
+          disabled={isPending}
+          onSelect={() => remove.mutate(activityId)}
           className="text-button-destructive"
         >
           <SquareX />
