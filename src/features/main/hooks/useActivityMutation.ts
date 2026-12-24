@@ -15,7 +15,10 @@ export const useActivityMutation = <T>(
 				(notification) =>
 					notification ? { ...notification, unReadCount } : undefined,
 			);
-			return queryClient.invalidateQueries({ queryKey: ["activity-logs"] });
+			return Promise.all([
+				queryClient.invalidateQueries({ queryKey: ["activity-logs"] }),
+				queryClient.invalidateQueries({ queryKey: ["notification"] }),
+			]);
 		},
 		onError: (error) => {
 			toast.error(error.message);
