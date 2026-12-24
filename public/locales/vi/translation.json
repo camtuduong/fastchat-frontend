@@ -75,6 +75,7 @@
     "label": "Bạn bè",
     "sidebarTitle": "Bạn bè",
     "addFriendDialog": {
+      "add": "Thêm",
       "footerMessage": "Hoặc gửi liên kết mời của bạn",
       "share": "Chia sẻ liên kết"
     },
@@ -98,6 +99,11 @@
       "pending": "{{count}} đang chờ",
       "received": "Đã nhận",
       "sent": "Đã gửi",
+      "noSentRequests": {
+        "title": "Chưa gửi lời mời kết bạn",
+        "description": "Bạn chưa gửi lời mời kết bạn nào."
+      },
+      "cancel": "Hủy",
       "alertDialog": {
         "title": "Bạn có chắc chắn không?",
         "description": "Hành động này không thể hoàn tác.",

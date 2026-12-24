@@ -14,6 +14,7 @@ import {
 } from "@/features/friends/constant";
 import { useGetAllFriendRequests } from "@/features/friends/hooks/queries/useGetAllFriendRequests";
 import { useAcceptFriendRequest } from "@/features/friends/hooks/useAcceptFriendRequest";
+import { useCancelFriendRequest } from "@/features/friends/hooks/useCancelFriendRequest";
 import { useDeclineFriendRequest } from "@/features/friends/hooks/useDeclineFriendRequest";
 import { useGetPath } from "@/features/friends/hooks/useGetPath";
 import type { FriendRequestType } from "@/features/friends/types/request";
@@ -49,6 +50,10 @@ export const ListFriendsRequestPage = () => {
     useAcceptFriendRequest();
   const { mutate: declineFriendRequest, isPending: isDeclining } =
     useDeclineFriendRequest();
+  const { mutate: cancelFriendRequest, isPending: isCancelling } =
+    useCancelFriendRequest();
+  const isSent = type === TypeListFriendRequestLabel.sent;
+  const isConfirmPending = isSent ? isCancelling : isDeclining;
 
   const listUserInfoRequest =
     type === TypeListFriendRequestLabel.received
@@ -84,7 +89,10 @@ export const ListFriendsRequestPage = () => {
   };
 
   const handleConfirm = (requestId: string) => {
-    declineFriendRequest(requestId, {
+    if (isConfirmPending) return;
+
+    const confirmRequest = isSent ? cancelFriendRequest : declineFriendRequest;
+    confirmRequest(requestId, {
       onSuccess: () => setSelectedRequestId(null),
     });
   };
@@ -256,7 +264,7 @@ export const ListFriendsRequestPage = () => {
           open
           onOpenChange={handleOpenChange}
           onConfirm={() => handleConfirm(selectedRequestId)}
-          isPending={isDeclining}
+          isPending={isConfirmPending}
           title={t("friends.requests.alertDialog.title")}
           description={t("friends.requests.alertDialog.description")}
         />
