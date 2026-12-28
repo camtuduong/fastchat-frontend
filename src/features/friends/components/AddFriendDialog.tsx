@@ -98,7 +98,7 @@ export const AddFriendDialog = ({
           ) : (
             <div className="my-4">
               <p className="text-muted-foreground text-xs font-bold">
-                People you may know
+                {t("friends.addFriendDialog.peopleYouMayKnow")}
               </p>
               <div className="mt-2 flex max-h-52 min-h-0 flex-col overflow-y-auto rounded-xl border">
                 {listSuggestUsers.map((friend) => (

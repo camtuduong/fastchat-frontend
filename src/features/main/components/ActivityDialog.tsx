@@ -15,7 +15,7 @@ import { ReceivedActionButton } from "@/features/friends/components/ReceivedActi
 import { useAcceptFriendRequest } from "@/features/friends/hooks/useAcceptFriendRequest";
 import { useDeclineFriendRequest } from "@/features/friends/hooks/useDeclineFriendRequest";
 import { ActivityItemAction } from "@/features/main/components/ActivityItemAction";
-import { transActivityTypeToText } from "@/features/main/components/activityItemContent";
+import { ActivityItemContent } from "@/features/main/components/activityItemContent";
 import { SettingActivityNoti } from "@/features/main/components/SettingActivityNoti";
 import { actionTypeIcons, activityLogTypes } from "@/features/main/constant";
 import { useGetActivityLogs } from "@/features/main/hooks/queries/useGetActivityLogs";
@@ -249,10 +249,10 @@ export const ActivityDialog = ({ open, onOpenChange, notification }: Props) => {
                           )}
                         </Avatar>
                         <div className="ml-2 flex flex-col items-start">
-                          {transActivityTypeToText(
-                            log.sender.displayName,
-                            log.type,
-                          )}
+                          <ActivityItemContent
+                            userName={log.sender.displayName}
+                            type={log.type}
+                          />
                           <p className="text-muted-foreground text-[13px]">
                             {timeAgo(log.createdAt)}
                           </p>
