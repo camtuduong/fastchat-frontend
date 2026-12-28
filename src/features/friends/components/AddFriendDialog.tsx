@@ -11,6 +11,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Badge } from "@/features/friends/components/Badge";
+import { useCancelFriendRequest } from "@/features/friends/hooks/useCancelFriendRequest";
 import type { SuggestUsers } from "@/features/friends/types/user";
 import { Link, Search } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -31,6 +32,7 @@ type Props = {
 
 export const AddFriendDialog = ({
   buttonTrigger,
+  isPending,
   title,
   searchValue,
   setSearchValue,
@@ -42,6 +44,8 @@ export const AddFriendDialog = ({
 }: Props) => {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const { mutate: cancelFriendRequest, isPending: isCancelling } =
+    useCancelFriendRequest();
 
   const resetForm = () => {
     setSearchValue("");
@@ -122,18 +126,29 @@ export const AddFriendDialog = ({
 
                     <div className="flex items-center space-x-2">
                       <Badge status={friend.friendship_status} />
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => {
-                          friend.friendship_status === "none"
-                            ? handleAddFriend(friend._id, addFriendMessage)
-                            : console.log("Cancel friend request", friend._id);
-                        }}
-                      >
-                        {friend.friendship_status === "none" ? "Add" : "Cancel"}
-                      </Button>
+                      {friend.friendship_status === "none" && (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handleAddFriend(friend._id, addFriendMessage)}
+                        >
+                          {t("friends.addFriendDialog.add")}
+                        </Button>
+                      )}
+                      {friend.friendship_status === "sent" && (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          disabled={isPending || isCancelling || !friend.requestId}
+                          onClick={() => {
+                            if (friend.requestId) cancelFriendRequest(friend.requestId);
+                          }}
+                        >
+                          {t("friends.requests.cancel")}
+                        </Button>
+                      )}
                     </div>
                   </div>
                 ))}

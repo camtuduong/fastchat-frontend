@@ -3,6 +3,7 @@ interface SuggestUsers {
   displayName: string;
   email: string;
   avatarUrl?: string;
+  requestId?: string;
   suggestion_reason: SuggestionReason;
   friendship_status: FriendshipStatus;
 }

@@ -13,6 +13,7 @@ export const useSendFriendRequest = () => {
       await sendFriendRequest({ toUserId, message }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["suggest-users"] });
+      queryClient.invalidateQueries({ queryKey: ["friend-requests"] });
     },
     onError: (error) => {
       console.error("Failed to send friend request:", error);

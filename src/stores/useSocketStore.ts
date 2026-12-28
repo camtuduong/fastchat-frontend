@@ -368,22 +368,14 @@ export const useSocketStore = create<SocketState>((set, get) => ({
     });
 
     // noti
-    socket.on("activity-logs", ({ activity, unReadCount }) => {
-      console.log("Received activity logs:", activity, unReadCount);
-      queryClient.setQueriesData<{ notification: Notification }>(
-        { queryKey: ["notification"] },
-        (oldData) => {
-          if (!oldData) return oldData;
-          return {
-            ...oldData,
-            notification: {
-              ...oldData.notification,
-              unReadCount,
-            },
-          };
-        },
+    socket.on("activity-logs", ({ unReadCount }: { unReadCount: number }) => {
+      queryClient.setQueryData<Notification>(["notification"], (notification) =>
+        notification ? { ...notification, unReadCount } : undefined,
       );
-      queryClient.invalidateQueries({ queryKey: ["notification"] });
+      queryClient.invalidateQueries({ queryKey: ["activity-logs"] });
+      if (!queryClient.getQueryData(["notification"])) {
+        queryClient.invalidateQueries({ queryKey: ["notification"] });
+      }
     });
   },
 
