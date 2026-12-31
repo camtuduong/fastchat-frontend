@@ -81,7 +81,15 @@
     "addFriend": "Add Friend",
     "searchByUsernameEmail": "Search by name or email",
     "addMessage": "Add a message (optional)",
+    "status": {
+      "sent": "Sent",
+      "received": "Received",
+      "none": "None",
+      "friend": "Friend",
+      "pending": "Pending"
+    },
     "addFriendDialog": {
+      "peopleYouMayKnow": "People you may know",
       "add": "Add",
       "footerMessage": "Or share your invite link",
       "share": "Copy link"
@@ -234,6 +242,17 @@
     "daysAgo": "{{days}} days ago"
   },
   "activity": {
+    "messages": {
+      "system": "System",
+      "mention": "<name/> mentioned you in a message",
+      "reply": "<name/> replied to your message",
+      "reaction": "<name/> reacted to your message",
+      "new_message": "You got a new message from <name/>",
+      "friend_request_accepted": "Your friend request was accepted by <name/>",
+      "added_to_new_conversation": "You were added to a new conversation by <name/>",
+      "added_to_existing_conversation": "You were added to an existing conversation by <name/>",
+      "received_friend_request": "You received a friend request from <name/>"
+    },
     "title": "Notifications",
     "caughtUp": "You are all caught up",
     "noNotifications": "New messages, mentions and friend requests will show up here.",

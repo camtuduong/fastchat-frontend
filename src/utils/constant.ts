@@ -104,11 +104,3 @@ export const statusClasses: Record<FriendshipStatus, string> = {
   friend: "bg-green-500",
   pending: "bg-yellow-500",
 };
-
-export const statusLabels: Record<FriendshipStatus, string> = {
-  sent: "Sent",
-  received: "Received",
-  none: "None",
-  friend: "Friend",
-  pending: "Pending",
-};

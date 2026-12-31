@@ -74,7 +74,15 @@
   "friends": {
     "label": "Bạn bè",
     "sidebarTitle": "Bạn bè",
+    "status": {
+      "sent": "Đã gửi",
+      "received": "Đã nhận",
+      "none": "Không có",
+      "friend": "Bạn bè",
+      "pending": "Đang chờ"
+    },
     "addFriendDialog": {
+      "peopleYouMayKnow": "Những người bạn có thể biết",
       "add": "Thêm",
       "footerMessage": "Hoặc gửi liên kết mời của bạn",
       "share": "Chia sẻ liên kết"
@@ -231,6 +239,17 @@
     "daysAgo": "{{days}} ngày trước"
   },
   "activity": {
+    "messages": {
+      "system": "Hệ thống",
+      "mention": "<name/> đã nhắc đến bạn trong một tin nhắn",
+      "reply": "<name/> đã trả lời tin nhắn của bạn",
+      "reaction": "<name/> đã bày tỏ cảm xúc về tin nhắn của bạn",
+      "new_message": "Bạn có tin nhắn mới từ <name/>",
+      "friend_request_accepted": "<name/> đã chấp nhận lời mời kết bạn của bạn",
+      "added_to_new_conversation": "<name/> đã thêm bạn vào một cuộc trò chuyện mới",
+      "added_to_existing_conversation": "<name/> đã thêm bạn vào một cuộc trò chuyện hiện có",
+      "received_friend_request": "Bạn nhận được lời mời kết bạn từ <name/>"
+    },
     "title": "Thông báo",
     "caughtUp": "Bạn đã xem hết",
     "noNotifications": "Tin nhắn mới, đề cập và lời mời kết bạn sẽ hiển thị ở đây.",

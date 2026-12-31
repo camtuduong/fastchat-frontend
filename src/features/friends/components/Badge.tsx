@@ -1,8 +1,11 @@
 import type { FriendshipStatus } from "@/features/friends/types/user";
 import { cn } from "@/lib/utils";
-import { statusClasses, statusLabels } from "@/utils/constant";
+import { statusClasses } from "@/utils/constant";
+import { useTranslation } from "react-i18next";
 
 export const Badge = ({ status }: { status: FriendshipStatus }) => {
+  const { t } = useTranslation();
+
   return (
     <span
       className={cn(
@@ -10,7 +13,7 @@ export const Badge = ({ status }: { status: FriendshipStatus }) => {
         statusClasses[status],
       )}
     >
-      {statusLabels[status]}
+      {t(`friends.status.${status}`)}
     </span>
   );
 };
